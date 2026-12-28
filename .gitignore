@@ -1,0 +1,11 @@
+# Raw unedited source clips (~31.7 GB, 281 files; compiled reels are in media/videos/)
+media/our pics and videos/reel vid */
+
+# Raw audio tracks (already mixed into media/videos/reel-*.mp4)
+media/reel audios/
+
+# Standalone teaser poster (kept local, not needed by the live site)
+surprise-poster.png
+
+.DS_Store
+Thumbs.db

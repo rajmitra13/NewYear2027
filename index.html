@@ -1,0 +1,605 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="color-scheme" content="dark">
+  <meta name="description" content="A midnight keepsake celebrating our 2026 memories and counting down to 2027 together.">
+  <title>2026 → 2027 • A Midnight Keepsake</title>
+
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%23090b14'/%3E%3Cpath d='M36 14a18 18 0 1 0 14 29 14 14 0 1 1-14-29Z' fill='%23f3d59b'/%3E%3Cpath d='M44 18l2 5 5 2-5 2-2 5-2-5-5-2 5-2Z' fill='%23e8a89d'/%3E%3C/svg%3E">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;600&family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400;1,600&family=JetBrains+Mono:wght@400;500&family=Plus+Jakarta+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="css/styles.css">
+
+  <script defer src="config/site-data.js"></script>
+  <script defer src="config/memories.js"></script>
+  <script defer src="config/constellation.js"></script>
+  <script defer src="js/audio.js"></script>
+  <script defer src="js/sky.js"></script>
+  <script defer src="js/app.js"></script>
+  <script defer src="js/extras.js"></script>
+</head>
+<body>
+  <a class="skip-link" href="#main-content">Skip to content</a>
+
+  <canvas id="sky-canvas" aria-hidden="true"></canvas>
+  <div class="ambient-vignette" aria-hidden="true"></div>
+  <div class="film-grain" aria-hidden="true"></div>
+
+  <!-- Act 0: Wax-Sealed Entrance Invitation -->
+  <div id="entrance-gate" class="entrance-gate" role="dialog" aria-modal="true" aria-labelledby="seal-title">
+    <div class="entrance-card">
+      <div class="celestial-crest" aria-hidden="true">
+        <svg viewBox="0 0 120 120" width="92" height="92" fill="none">
+          <circle cx="60" cy="60" r="52" stroke="currentColor" stroke-opacity="0.28" stroke-dasharray="3 5" />
+          <circle cx="60" cy="60" r="40" stroke="currentColor" stroke-opacity="0.45" />
+          <path d="M60 12v10M60 98v10M12 60h10M98 60h10" stroke="currentColor" stroke-opacity="0.45" stroke-linecap="round" />
+          <path d="M66 36a22 22 0 1 0 18 35 17 17 0 1 1-18-35Z" fill="#f3d59b" />
+          <path d="M77 35l2.2 5.4 5.4 2.2-5.4 2.2L77 50.2l-2.2-5.4-5.4-2.2 5.4-2.2Z" fill="#e8a89d" />
+        </svg>
+      </div>
+
+      <p class="eyebrow">December 31, 2026 • Midnight Edition</p>
+      <h1 id="seal-title" class="entrance-title">For My Love</h1>
+      <p id="seal-subtitle" class="entrance-subtitle">
+        A quiet corner of the night sky — waiting for the new year with you.
+      </p>
+
+      <div class="seal-action-wrap">
+        <button id="break-seal-btn" type="button" class="wax-seal-btn">
+          <span class="wax-seal-medallion" aria-hidden="true">
+            <span class="wax-seal-monogram">27</span>
+          </span>
+          <span id="seal-btn-label" class="wax-seal-label">Break the Wax Seal</span>
+        </button>
+      </div>
+
+      <p class="entrance-note">Click the sky anytime for fireworks • Look for hidden secrets along the way</p>
+    </div>
+  </div>
+
+  <!-- Secret Easter Egg Toast Banner -->
+  <aside id="secret-banner" class="secret-banner" hidden aria-live="polite">
+    <div class="secret-banner-inner">
+      <span class="mono-tag">Secret Unlocked ✦</span>
+      <strong id="secret-title">You Found the Secret Starlight Shower</strong>
+      <p id="secret-message"></p>
+    </div>
+    <button id="secret-close-btn" type="button" class="icon-close-btn" aria-label="Dismiss secret message">✕</button>
+  </aside>
+
+  <!-- Floating Glass Header -->
+  <header class="site-header">
+    <div class="header-inner">
+      <button id="brand-secret-btn" type="button" class="brand-mark brand-mark-btn" title="2026 → 2027 Midnight Keepsake">
+        <span class="brand-year">2026</span>
+        <span class="brand-arrow" aria-hidden="true">→</span>
+        <span class="brand-year brand-year--gold">2027</span>
+      </button>
+
+      <nav class="site-nav" aria-label="Keepsake sections">
+        <a href="#countdown">Countdown</a>
+        <a href="#constellation">Sky</a>
+        <a href="#memories">Memories</a>
+        <a href="#arcade">Arcade</a>
+        <a href="#reasons">Adore</a>
+        <a href="#wishes">Wishes</a>
+        <a href="#letter">Letter</a>
+      </nav>
+
+      <div class="header-actions">
+        <button id="midnight-toggle-btn" type="button" class="pill-btn" aria-pressed="false" title="Toggle Midnight Fireworks Mode">
+          <span class="pill-dot" aria-hidden="true"></span>
+          <span class="pill-icon" aria-hidden="true">✨</span>
+          <span class="pill-text">Midnight Mode</span>
+        </button>
+
+        <div class="sound-player-group">
+          <button id="sound-toggle-btn" type="button" class="pill-btn" aria-pressed="false" title="Toggle ambient celestial music">
+            <span id="sound-icon" class="vinyl-disc" aria-hidden="true">♪</span>
+            <span id="sound-label">Chimes: Off</span>
+          </button>
+          <label for="sound-track-select" class="visually-hidden">Choose ambient mood</label>
+          <select id="sound-track-select" class="track-select" title="Choose soundscape mood">
+            <option value="musicbox">Music Box</option>
+            <option value="waltz">Starlight Waltz</option>
+            <option value="warmpad">Warm Pad</option>
+          </select>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main id="main-content">
+    <!-- Act I: Hero, Countdown & Champagne Clink -->
+    <section id="countdown" class="hero-section">
+      <div class="container hero-grid">
+        <p id="hero-eyebrow" class="eyebrow reveal">Act I • Same Sky, 2026 → 2027</p>
+        <h2 id="hero-headline" class="hero-headline reveal">
+          Counting Every Second Until Another Year With You
+        </h2>
+        <p id="hero-subtitle" class="hero-subtitle reveal">
+          I built a quiet corner of the night sky just for us — to hold the moments that made 2026 unforgettable, and every wish we're carrying into 2027.
+        </p>
+
+        <div class="countdown-card reveal" aria-live="polite">
+          <div class="countdown-status-row">
+            <span id="countdown-badge" class="status-badge">Counting down to Jan 1, 2027 • 00:00</span>
+            <span id="orbit-counter" class="orbit-badge" hidden></span>
+            <span id="reunion-counter" class="orbit-badge" hidden></span>
+          </div>
+
+          <div class="countdown-digits" role="timer" aria-label="Time remaining until 2027">
+            <div class="time-unit">
+              <span id="cd-days" class="time-value">00</span>
+              <span class="time-label">Days</span>
+            </div>
+            <span class="time-sep" aria-hidden="true">:</span>
+            <div class="time-unit">
+              <span id="cd-hours" class="time-value">00</span>
+              <span class="time-label">Hours</span>
+            </div>
+            <span class="time-sep" aria-hidden="true">:</span>
+            <div class="time-unit">
+              <span id="cd-minutes" class="time-value">00</span>
+              <span class="time-label">Minutes</span>
+            </div>
+            <span class="time-sep" aria-hidden="true">:</span>
+            <div class="time-unit">
+              <span id="cd-seconds" class="time-value">00</span>
+              <span class="time-label">Seconds</span>
+            </div>
+          </div>
+
+          <div class="hero-cta-row">
+            <button id="preview-midnight-btn" type="button" class="btn-primary">
+              <span>Preview Midnight Toast</span>
+              <span aria-hidden="true">✨</span>
+            </button>
+            <button id="launch-heart-btn" type="button" class="btn-secondary">
+              <span>Launch Heart Firework</span>
+              <span aria-hidden="true">♡</span>
+            </button>
+            <button id="clink-btn" type="button" class="btn-secondary clink-btn">
+              <span class="flutes-anim" id="flutes-anim" aria-hidden="true">🥂</span>
+              <span>Clink Glasses</span>
+            </button>
+          </div>
+
+          <!-- Champagne Toast Feedback Strip -->
+          <div id="toast-ritual-strip" class="toast-ritual-strip" hidden aria-live="polite">
+            <span id="toast-count-badge" class="mono-tag">Toasts Tonight: 0</span>
+            <p id="toast-quote" class="toast-quote"></p>
+          </div>
+
+          <p class="sky-tip">Tip: Click anywhere in the open sky for fireworks, or tap "2026 → 2027" 3 times for a secret.</p>
+        </div>
+      </div>
+
+      <a href="#constellation" class="scroll-cue" aria-label="Scroll to Our 2026 Sky">
+        <span>Explore Our Year</span>
+        <span class="scroll-cue-line" aria-hidden="true"></span>
+      </a>
+    </section>
+
+    <!-- Act II: Interactive 27-Star Kissing Constellation -->
+    <section id="constellation" class="section">
+      <div class="container">
+        <div class="section-header reveal">
+          <p class="eyebrow">Act II • Celestial Silhouette</p>
+          <h2 class="section-title">Our 27-Star Constellation</h2>
+        </div>
+
+        <!-- Love Maths Equation & Trace Controls -->
+        <div class="love-maths-bar reveal">
+          <div class="love-maths-pills">
+            <span class="math-pill">
+              <span class="math-label">His Side</span>
+              <strong>Life Path 9</strong>
+              <span class="math-eq">• 13 Stars</span>
+            </span>
+            <span class="math-op" aria-hidden="true">+</span>
+            <span class="math-pill">
+              <span class="math-label">Her Side</span>
+              <strong>Life Path 9</strong>
+              <span class="math-eq">• 13 Stars</span>
+            </span>
+            <span class="math-op" aria-hidden="true">=</span>
+            <span class="math-pill math-pill--gold">
+              <strong>27 Stars</strong>
+              <span class="math-eq">9 + 18 = 27 • 1 Shared Kiss Star</span>
+            </span>
+          </div>
+          <button id="trace-constellation-btn" type="button" class="btn-secondary btn-sm">
+            Trace the Kiss ✨
+          </button>
+        </div>
+
+        <div class="constellation-stage reveal">
+          <div id="star-map-canvas" class="star-map-canvas">
+            <svg id="constellation-svg" class="constellation-svg" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"></svg>
+            <div id="star-nodes" class="star-nodes" role="list" aria-label="27 kissing silhouette stars"></div>
+          </div>
+
+          <aside id="star-inspector" class="star-inspector" aria-live="polite">
+            <div class="inspector-meta">
+              <span id="inspector-frame" class="mono-tag">STAR 14 / 27</span>
+              <span id="inspector-date" class="inspector-date">Shared Center</span>
+            </div>
+            <h3 id="inspector-title" class="inspector-title">Alpha Kiss Star</h3>
+            <p id="inspector-caption" class="inspector-caption">
+              Two matching Life Path 9s uniting into 27 stars — 13 tracing your face, 13 tracing mine, and 1 shared star right where we meet. Click any star dot to reveal its photo or video.
+            </p>
+            <div class="inspector-footer">
+              <span id="inspector-location" class="inspector-location">13 + 1 + 13 • Twin Life Path 9s</span>
+              <button id="inspector-open-btn" type="button" class="btn-link">Open Star Moment →</button>
+            </div>
+          </aside>
+        </div>
+      </div>
+    </section>
+
+    <!-- Act III: 35mm Memory Reel & Video Theatre -->
+    <section id="memories" class="section">
+      <div class="container">
+        <div class="section-header reveal">
+          <p class="eyebrow">Act III • 35mm Film &amp; Video Reel</p>
+          <h2 class="section-title">Our Memory Reel</h2>
+        </div>
+
+        <div class="filter-bar reveal" role="toolbar" aria-label="Filter memories">
+          <button type="button" class="filter-chip is-active" data-filter="all">All Frames (39)</button>
+          <button type="button" class="filter-chip" data-filter="video">Occasion Reels (6)</button>
+          <button type="button" class="filter-chip" data-filter="image">Photos (33)</button>
+          <button type="button" class="filter-chip" data-filter="milestones">Milestones</button>
+          <button type="button" class="filter-chip" data-filter="adventures">Adventures</button>
+          <button type="button" class="filter-chip" data-filter="cozy">Cozy Hours</button>
+        </div>
+
+        <div id="memory-grid" class="memory-grid"></div>
+      </div>
+    </section>
+
+    <!-- Act IV: Midnight Arcade (Sparkler Painter, Couple Quiz, Date Night Wheel) -->
+    <section id="arcade" class="section">
+      <div class="container">
+        <div class="section-header reveal">
+          <p class="eyebrow">Act IV • Midnight Arcade</p>
+          <h2 class="section-title">Play, Paint &amp; Spin Into 2027</h2>
+        </div>
+
+        <div class="arcade-shell reveal">
+          <div class="arcade-tabs" role="tablist" aria-label="Interactive experiences">
+            <button id="tab-btn-sparkler" type="button" role="tab" class="arcade-tab is-active" aria-selected="true" aria-controls="panel-sparkler">
+              ✨ Sparkler Light-Painter
+            </button>
+            <button id="tab-btn-quiz" type="button" role="tab" class="arcade-tab" aria-selected="false" aria-controls="panel-quiz">
+              💫 2026 Couple Vibe Check
+            </button>
+            <button id="tab-btn-wheel" type="button" role="tab" class="arcade-tab" aria-selected="false" aria-controls="panel-wheel">
+              🎡 2027 Date Night Wheel
+            </button>
+          </div>
+
+          <!-- Tab 1: Sparkler Light-Painting Studio -->
+          <div id="panel-sparkler" role="tabpanel" aria-labelledby="tab-btn-sparkler" class="arcade-panel">
+            <div class="sparkler-toolbar">
+              <div class="sparkler-colors" role="group" aria-label="Sparkler glow color">
+                <button type="button" class="swatch-btn is-active" data-color="gold" title="Champagne Gold">Gold</button>
+                <button type="button" class="swatch-btn" data-color="rose" title="Rose Silk">Rose</button>
+                <button type="button" class="swatch-btn" data-color="starlight" title="Starlight Ice">Starlight</button>
+                <button type="button" class="swatch-btn" data-color="prism" title="Midnight Prism">Prism</button>
+              </div>
+              <div class="sparkler-actions">
+                <button id="sparkler-heart-btn" type="button" class="btn-secondary btn-sm">Auto-Draw ♡</button>
+                <button id="sparkler-2027-btn" type="button" class="btn-secondary btn-sm">Write 2027 ✨</button>
+                <button id="sparkler-name-btn" type="button" class="btn-secondary btn-sm">Write Name ✨</button>
+                <button id="sparkler-clear-btn" type="button" class="btn-ghost btn-sm">Clear</button>
+                <button id="sparkler-save-btn" type="button" class="btn-primary btn-sm">Save Keepsake 📸</button>
+              </div>
+            </div>
+
+            <div class="sparkler-stage">
+              <canvas id="sparkler-canvas" width="900" height="400"></canvas>
+              <p id="sparkler-hint" class="sparkler-hint">Drag anywhere inside to paint with fizzing New Year sparklers ✨</p>
+            </div>
+          </div>
+
+          <!-- Tab 2: Couple Vibe Check Quiz -->
+          <div id="panel-quiz" role="tabpanel" aria-labelledby="tab-btn-quiz" class="arcade-panel" hidden>
+            <div id="quiz-stage" class="quiz-stage"></div>
+          </div>
+
+          <!-- Tab 3: 2027 Date Night Spinner Wheel -->
+          <div id="panel-wheel" role="tabpanel" aria-labelledby="tab-btn-wheel" class="arcade-panel" hidden>
+            <div class="wheel-layout">
+              <div class="wheel-stage">
+                <div class="wheel-pointer" aria-hidden="true">▼</div>
+                <canvas id="wheel-canvas" width="420" height="420"></canvas>
+              </div>
+              <div class="wheel-sidebar">
+                <span class="mono-tag">Long-Distance Date Night?</span>
+                <h3 class="wheel-heading">Let Midnight Pick Our Virtual Date</h3>
+                <p class="wheel-copy">
+                  Give the wheel a spin whenever we can't pick what to do on call — from synced movie nights and ordering each other dinner to planning our next reunion.
+                </p>
+                <button id="spin-wheel-btn" type="button" class="btn-primary">Spin the Wheel 🎡</button>
+                <div id="wheel-result-box" class="wheel-result-box" aria-live="polite" hidden>
+                  <span class="mono-tag">Tonight's Winner</span>
+                  <strong id="wheel-winner-text"></strong>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Act V: Little Things I Adore Flip Deck -->
+    <section id="reasons" class="section">
+      <div class="container">
+        <div class="section-header reveal">
+          <p class="eyebrow">Act V • Keepsake Cards</p>
+          <h2 class="section-title">Little Things I Adore About You</h2>
+          <p class="section-lead">
+            Tap any card to turn it over, or draw a random note whenever you want a reminder.
+          </p>
+          <div id="reasons-calc-pill" class="archive-status-pill"></div>
+          <div class="deck-controls">
+            <button id="shuffle-reason-btn" type="button" class="btn-secondary btn-sm">Draw a Random Card ✨</button>
+            <button id="flip-all-btn" type="button" class="btn-ghost btn-sm">Flip All</button>
+          </div>
+        </div>
+
+        <div id="reasons-grid" class="reasons-grid"></div>
+      </div>
+    </section>
+
+    <!-- Act VI: 2027 Wishing Sky & Sealed Time Capsule -->
+    <section id="wishes" class="section">
+      <div class="container">
+        <div class="section-header reveal">
+          <p class="eyebrow">Act VI • Looking Toward 2027</p>
+          <h2 class="section-title">Wishes, Promises &amp; Time Capsule</h2>
+        </div>
+
+        <div class="wishes-layout">
+          <div class="wish-panel reveal">
+            <div class="panel-heading">
+              <h3>Release a 2027 Sky Lantern</h3>
+              <p>Write something you hope for us or yourself in 2027 — it will float into the night sky above.</p>
+            </div>
+
+            <form id="wish-form" class="wish-form">
+              <label for="wish-input" class="visually-hidden">Your 2027 wish</label>
+              <input
+                id="wish-input"
+                type="text"
+                maxlength="120"
+                placeholder="e.g., Closing the distance & more sunsets together..."
+                autocomplete="off"
+                required
+              >
+              <button type="submit" class="btn-primary">Release Lantern</button>
+            </form>
+
+            <div class="lantern-sky-tray">
+              <div class="tray-header">
+                <span class="mono-tag">Floating Wishes</span>
+                <button id="clear-wishes-btn" type="button" class="btn-link btn-xs" hidden>Clear saved</button>
+              </div>
+              <ul id="wish-list" class="wish-list" aria-live="polite"></ul>
+            </div>
+          </div>
+        </div>
+
+        <!-- Sealed Time Capsule Card -->
+        <div id="time-capsule-card" class="capsule-panel reveal">
+          <div class="capsule-header">
+            <div>
+              <span class="mono-tag">⏳ Open Dec 31, 2027</span>
+              <h3 class="capsule-title">2027 Time Capsule — A Note to Future Us</h3>
+            </div>
+            <span id="capsule-countdown-pill" class="orbit-badge">Unlocks Dec 31, 2027</span>
+          </div>
+
+          <div id="capsule-composer">
+            <p class="capsule-copy">
+              Write something to the two of us one year from today — how you feel tonight, a secret prediction, or a promise for 2027.
+            </p>
+            <form id="capsule-form" class="capsule-form">
+              <label for="capsule-input" class="visually-hidden">Message for December 31, 2027</label>
+              <textarea
+                id="capsule-input"
+                rows="3"
+                maxlength="600"
+                placeholder="Dear 2027 Us, right now on New Year's Eve I'm hoping..."
+                required
+              ></textarea>
+              <div class="capsule-actions">
+                <label class="capsule-mood-wrap">
+                  <span>Seal Mood:</span>
+                  <select id="capsule-mood">
+                    <option value="Golden Hopes">✨ Golden Hopes</option>
+                    <option value="Wild Adventures">🌙 Wild Adventures</option>
+                    <option value="Soft & Grateful">♥ Soft &amp; Grateful</option>
+                  </select>
+                </label>
+                <button type="submit" class="btn-primary">Lock Time Capsule 🔒</button>
+              </div>
+            </form>
+          </div>
+
+          <div id="capsule-sealed-view" class="capsule-sealed-view" hidden>
+            <div class="capsule-vault">
+              <span class="capsule-lock-icon" aria-hidden="true">🔒</span>
+              <div>
+                <strong id="capsule-sealed-heading">Time Capsule Locked Until Dec 31, 2027</strong>
+                <p id="capsule-sealed-meta" class="capsule-meta"></p>
+              </div>
+            </div>
+            <div id="capsule-peek-box" class="capsule-peek-box" hidden>
+              <p id="capsule-peek-text"></p>
+            </div>
+            <div class="capsule-sealed-actions">
+              <button id="capsule-download-btn" type="button" class="btn-secondary btn-sm">Save Receipt (.txt) 📜</button>
+              <button id="capsule-peek-btn" type="button" class="btn-ghost btn-sm">Peek Early</button>
+              <button id="capsule-reset-btn" type="button" class="btn-ghost btn-sm">Write New Capsule</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Act VII: Wax-Sealed Midnight Letter -->
+    <section id="letter" class="section letter-section">
+      <div class="container">
+        <div class="section-header reveal">
+          <p class="eyebrow">Act VII • For 11:59 PM</p>
+          <h2 class="section-title">A Letter Before Midnight</h2>
+          <p class="section-lead">Break the seal on the envelope below whenever you're ready to read.</p>
+        </div>
+
+        <div class="envelope-stage reveal">
+          <div id="envelope-wrapper" class="envelope-wrapper">
+            <div class="envelope-back" aria-hidden="true"></div>
+            <div class="envelope-flap" aria-hidden="true"></div>
+
+            <article id="letter-paper" class="letter-paper" aria-hidden="true">
+              <div class="letter-paper-inner">
+                <header class="letter-header">
+                  <span id="letter-date" class="letter-date">December 31, 2026 • 11:59 PM</span>
+                  <div class="letter-ornament" aria-hidden="true">✦</div>
+                </header>
+                <p id="letter-salutation" class="letter-salutation">Dearest My Love,</p>
+                <div id="letter-body" class="letter-body"></div>
+                <footer class="letter-footer">
+                  <p id="letter-closing" class="letter-closing">Happy New Year, always yours,</p>
+                  <p id="letter-signature" class="letter-signature">Yours Always</p>
+                </footer>
+              </div>
+            </article>
+
+            <div class="envelope-pocket" aria-hidden="true"></div>
+
+            <button
+              id="envelope-toggle-btn"
+              type="button"
+              class="envelope-seal-trigger"
+              aria-expanded="false"
+              aria-controls="letter-paper"
+            >
+              <span class="wax-seal-medallion wax-seal-medallion--small" aria-hidden="true">♥</span>
+              <span id="envelope-btn-text" class="envelope-btn-text">Open Midnight Letter</span>
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <p class="footer-note">Crafted as a midnight keepsake • 2026 → 2027</p>
+      <button id="open-studio-btn" type="button" class="studio-trigger" title="Preview local photos/videos & customize text (Shift+E)">
+        ✎ Creator Studio &amp; Media Preview
+      </button>
+    </div>
+  </footer>
+
+  <!-- Lightbox Theatre Dialog -->
+  <dialog id="memory-dialog" class="modal-dialog memory-dialog" aria-labelledby="dialog-title">
+    <div class="dialog-shell">
+      <div class="dialog-topbar">
+        <div class="dialog-meta-pills">
+          <span id="dialog-frame-code" class="mono-tag">EXP 01</span>
+          <span id="dialog-chapter" class="chapter-badge">Milestones</span>
+        </div>
+        <button id="dialog-close-btn" type="button" class="icon-close-btn" aria-label="Close Memory Theatre">✕</button>
+      </div>
+
+      <div class="dialog-body">
+        <div id="dialog-media-stage" class="dialog-media-stage"></div>
+
+        <div class="dialog-details">
+          <p id="dialog-date-loc" class="dialog-date-loc"></p>
+          <h3 id="dialog-title" class="dialog-title"></h3>
+          <p id="dialog-caption" class="dialog-caption"></p>
+
+          <div class="dialog-nav">
+            <button id="dialog-prev-btn" type="button" class="btn-secondary btn-sm">← Previous</button>
+            <span id="dialog-counter" class="mono-tag">1 / 8</span>
+            <button id="dialog-next-btn" type="button" class="btn-secondary btn-sm">Next →</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </dialog>
+
+  <!-- Discreet Creator Studio Dialog -->
+  <dialog id="studio-dialog" class="modal-dialog studio-dialog" aria-labelledby="studio-title">
+    <div class="dialog-shell studio-shell">
+      <div class="dialog-topbar">
+        <div>
+          <span class="mono-tag">Creator Studio</span>
+          <h3 id="studio-title" class="studio-heading">Preview Media &amp; Personalize</h3>
+        </div>
+        <button id="studio-close-btn" type="button" class="icon-close-btn" aria-label="Close Creator Studio">✕</button>
+      </div>
+
+      <div class="studio-content">
+        <p class="studio-intro">
+          Use this preview studio to personalize your names/letter and test-drop photos or videos directly in your browser before committing them to <code>media/</code> and <code>config/</code>.
+        </p>
+
+        <div class="studio-grid">
+          <div class="studio-card">
+            <h4>1. Names &amp; Anniversary</h4>
+            <label class="field-label">
+              Her Name
+              <input id="studio-gf-name" type="text" placeholder="e.g., Sofia">
+            </label>
+            <label class="field-label">
+              Your Name / Sign-off
+              <input id="studio-your-name" type="text" placeholder="e.g., Alex">
+            </label>
+            <label class="field-label">
+              Anniversary / Day You Met (optional)
+              <input id="studio-start-date" type="date">
+            </label>
+            <label class="field-label">
+              Next Reunion Date (optional)
+              <input id="studio-reunion-date" type="date">
+            </label>
+            <div class="studio-btn-row">
+              <button id="studio-apply-names-btn" type="button" class="btn-primary btn-sm">Apply Preview</button>
+              <button id="studio-download-site-btn" type="button" class="btn-secondary btn-sm">Download site-data.js</button>
+            </div>
+          </div>
+
+          <div class="studio-card">
+            <h4>2. Test Photos &amp; Videos</h4>
+            <div class="studio-collection-tabs" role="tablist" aria-label="Choose collection to preview">
+              <button id="studio-tab-reel" type="button" role="tab" class="filter-chip is-active" aria-selected="true">Memory Reel</button>
+              <button id="studio-tab-stars" type="button" role="tab" class="filter-chip" aria-selected="false">27 Constellation Stars</button>
+            </div>
+            <p id="studio-collection-hint" class="studio-hint">
+              Attach photos or videos to test your Memory Reel (and add extra frames anytime). Copy files into <code>media/photos/</code> or <code>media/videos/</code>, then download <code>memories.js</code>.
+            </p>
+            <div id="studio-slot-list" class="studio-slot-list"></div>
+            <div class="studio-btn-row">
+              <button id="studio-add-frame-btn" type="button" class="btn-secondary btn-sm">+ Add Reel Frame</button>
+              <button id="studio-download-memories-btn" type="button" class="btn-primary btn-sm">Download memories.js</button>
+              <button id="studio-download-constellation-btn" type="button" class="btn-primary btn-sm" hidden>Download constellation.js</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </dialog>
+</body>
+</html>

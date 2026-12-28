@@ -1,0 +1,2 @@
+# Drop your shared videos in this folder (e.g., clip-01.mp4, laugh.mov, fireworks.webm).
+# Then reference them in config/memories.js as: "media/videos/clip-01.mp4"

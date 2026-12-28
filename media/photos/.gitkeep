@@ -1,0 +1,2 @@
+# Drop your shared photos in this folder (e.g., photo-01.jpg, trip.png, sunset.webp).
+# Then reference them in config/memories.js as: "media/photos/photo-01.jpg"
